@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>MTA İndirme Sitesi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: url("arka_plan.jpg") center/cover fixed no-repeat;
+      position: relative;
+      font-family: Arial, sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(10,15,25,0.75);
+      z-index: -1;
+    }
+    .top-bar {
+      position: absolute;
+      top: 0;
+      right: 0;
+      display: flex;
+      gap: 15px;
+      padding: 20px;
+    }
+    .top-bar a {
+      padding: 10px 18px;
+      background: linear-gradient(135deg, #0a0f19, #1e2a38);
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 8px;
+      border: 1px solid #3a4c63;
+      transition: 0.3s;
+    }
+    .top-bar a:hover {
+      background: linear-gradient(135deg, #1e2a38, #2f4057);
+      transform: scale(1.05);
+    }
+    .clock-box {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: rgba(15,20,30,0.8);
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      border: 1px solid #3a4c63;
+      color: #ffffff;
+      text-align: center;
+    }
+    .clock {
+      font-size: 26px;
+    }
+    .date {
+      font-size: 16px;
+      margin-top: 5px;
+      color: #cfd8dc;
+    }
+    .center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+    .center h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      color: #e0e0e0;
+      text-shadow: 0 0 15px rgba(0,0,0,0.8);
+    }
+    .download-btn {
+      position: relative;
+      display: inline-block;
+      padding: 20px 50px;
+      font-size: 22px;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+      border-radius: 12px;
+      background: #0a0f19;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .download-btn::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 0deg, #3a4c63, #1e2a38, #3a4c63);
+      animation: rotate 6s linear infinite;
+      z-index: -1;
+    }
+    .download-btn::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      background: #0a0f19;
+      border-radius: 8px;
+      z-index: -1;
+    }
+    @keyframes rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .download-btn:hover {
+      transform: scale(1.07);
+    }
+    .info {
+      margin-top: 20px;
+      color: #cfd8dc;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="clock-box">
+    <div class="clock" id="clock">00:00:00</div>
+    <div class="date" id="date">01.01.2025</div>
+  </div>
+
+  <div class="top-bar">
+    <a href="https://www.instagram.com/bertobmw2135" target="_blank">Instagram</a>
+    <a href="https://www.tiktok.com/@bertobmw35" target="_blank">TikTok</a>
+  </div>
+
+  <div class="center">
+    <h1>MTA</h1>
+    <a class="download-btn" href="https://dosya.co/0w59kq7l375v/MTA_kurulumzip.rar.html" target="_blank">
+      İndir
+    </a>
+    <div class="info">MTA’yı bu bağlantıdan indirip kurabilirsiniz.<br>İyi oyunlar!</div>
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("clock").textContent = now.toLocaleTimeString("tr-TR", { hour12: false, timeZone: "Europe/Istanbul" });
+      document.getElementById("date").textContent = now.toLocaleDateString("tr-TR", { day: "2-digit", month: "2-digit", year: "numeric" });
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+
+</body>
+</html>
